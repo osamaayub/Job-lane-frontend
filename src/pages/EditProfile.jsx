@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
-import { Loader } from '../../components/Loader';
-import { MetaData } from '../../components/MetaData';
+import { Loader } from '../components/Loader';
+import { MetaData } from '../components/MetaData';
 import { AiOutlineMail } from 'react-icons/ai';
 import { MdPermIdentity, MdOutlineFeaturedPlayList } from 'react-icons/md';
 import { BsFileEarmarkText } from 'react-icons/bs';
-import { updateProfile, Me as ME } from '../../actions/UserActions';
+import { updateProfile, Me as ME } from '../actions/UserActions';
 import { CgProfile } from 'react-icons/cg';
 import { useDispatch, useSelector } from 'react-redux';
 

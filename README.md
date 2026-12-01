@@ -1,122 +1,136 @@
-# HubHive
-
 <p align="center">
-  <img src="https://socialify.git.ci/osamaayub/HubHive/image?forks=1&issues=1&language=1&name=1&owner=1&pulls=1&stargazers=1&theme=Dark" alt="HubHive" width="640" height="320" />
+  <img src="public/JoblaneLOGO.png" alt="JobLane" height="64" />
 </p>
 
-[![Hits](https://hits.sh/github.com/osamaayub/HubHive.svg?color=116acc)](https://hits.sh/github.com/osamaayub/HubHive/)
+<h1 align="center">JobLane Frontend</h1>
 
-**HubHive** is a full-stack job application portal built using the **MERN stack** to streamline the job application process for job seekers and employers.
+<p align="center">
+  The React client for JobLane, a job portal where applicants find and apply for jobs and admins manage listings, users and applications.
+</p>
 
----
-
-## Table of Contents
-
-- [Overview](#overview)
-- [Live Demo](#live-demo)
-- [Features](#features)
-- [Technologies Used](#technologies-used)
-- [Installation](#installation)
-  - [Prerequisites](#prerequisites)
-  - [Setup Instructions](#setup-instructions)
-- [Contributing](#contributing)
-- [License](#license)
+<p align="center">
+  <img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white" />
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-4-646CFF?logo=vite&logoColor=white" />
+  <img alt="Redux Toolkit" src="https://img.shields.io/badge/Redux_Toolkit-2-764ABC?logo=redux&logoColor=white" />
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white" />
+</p>
 
 ---
 
 ## Overview
 
-HubHive enables job seekers to manage applications, employers to post job listings, and administrators to oversee platform data. This application demonstrates full-stack development, secure authentication, and responsive design for an intuitive user experience.
+JobLane is split into two repositories:
 
----
+| Repository | Role |
+| --- | --- |
+| **Job-lane-frontend** (this repo) | React single-page app |
+| [job-lane-backend](https://github.com/osamaayub/job-lane-backend) | Express and MongoDB REST API, deployed on Vercel |
 
-## Live Demo
-**Will be updated shortly**
-Check out the live demo here: [HubHive Live Demo](https://your-live-demo-url.com)
-
-> **Note**: The live demo may be hosted on a free tier, so please allow a few seconds for initial loading.
-
----
+The frontend talks to the API at `/api/v1` with a JWT sent in the `Authorization: Bearer` header. Roles are `applicant` and `admin`, and the server enforces them on every protected route.
 
 ## Features
 
-- **User Authentication and Authorization**: Secure login, registration, and role-based access.
-- **Job Search and Filtering**: Find jobs by Jobtitle, salary, and companyName and jobCategory.
-- **Job Application Tracking**: save jobs, track applications, and monitor status.
-- **Resume Management**: Upload and manage resumes.
-- **Profile Management**: Update user profiles, change password and delete Account,save jobs.
-- **Admin Dashboard**: Manage users, jobs, and applications.
-- **Job Posting**: Employers can post job openings.
-- **Responsive Design**: Optimized for mobile, tablet, and desktop views.
+**For applicants**
+- Browse all jobs, search by title, and filter by category and employment type
+- View job details and apply with one click (the resume on your profile is attached)
+- Save jobs for later and track applied jobs and their status (pending, accepted, rejected)
+- Register with an avatar and resume, edit your profile, and change your password
 
----
+**For admins**
+- Dashboard with totals and a Chart.js chart of jobs, users and applications
+- Post new jobs with a company logo
+- View, edit and delete any job, user or application
+- Change user roles and update application status
 
-## Technologies Used
+**General**
+- Lazy-loaded layout and an error boundary with a retry button
+- Toast notifications for every API result
+- Per-page titles with React Helmet
+- Netlify SPA routing through `public/_redirects`
 
-### Frontend
-- **React.js**: User interface library.
-- **Redux**: State management.
-- **Tailwind CSS, Material UI, Mantine UI**: Modern and responsive styling.
+## Tech stack
 
-### Backend
-- **Node.js**: JavaScript runtime.
-- **Express.js**: Server framework.
+| Area | Choice |
+| --- | --- |
+| Framework | React 18 with Vite 4 |
+| State | Redux Toolkit (`createAsyncThunk` actions, one slice per domain) |
+| Routing | React Router 6 with role-based route guards |
+| Forms | React Hook Form with Yup validation |
+| UI | Tailwind CSS, Mantine, MUI icons, Framer Motion |
+| HTTP | Axios instance in `src/config/server.js` |
+| Charts | Chart.js through react-chartjs-2 |
 
-### Database
-- **MongoDB**: NoSQL database for data storage.
+## Project structure
 
-### Cloud Services
-- **Cloudinary**: Cloud storage for image handling.
+```
+src/
+├── actions/       # Async thunks: UserActions, JobActions, ApplicationActions, AdminActions
+├── slices/        # Redux slices for user, job, application and admin state
+├── app/store.js   # Store setup
+├── config/        # Axios instance (reads the API base URL)
+├── routes/        # All routes and the ProtectedRoute guard
+├── pages/         # One file per screen (Jobs, JobDetails, Dashboard, CreateJob, ...)
+├── components/    # Navbar, Footer, JobCard, Chart, Pagination, Loader, ...
+├── validations/   # Yup schemas
+└── hooks/         # useIsMobile
+```
 
-### Additional Tools
-- **Git & GitHub**: Version control and collaboration.
+## Getting started
 
----
+**Requirements:** Node.js 18 or newer, and a running copy of [job-lane-backend](https://github.com/osamaayub/job-lane-backend).
 
-## Installation
+```bash
+git clone https://github.com/osamaayub/Job-lane-frontend.git
+cd Job-lane-frontend
+npm install
+```
 
-### Prerequisites
+The repo includes an `.npmrc` with `legacy-peer-deps=true`, because `@mantine/carousel` 7 declares a peer dependency on `@mantine/core` 7 while the app uses core 6. Without it, `npm install` stops with a peer dependency error.
 
-Ensure you have the following installed:
--  **React.js**:[React](https://react.dev)
-- **Node.js**: [Download from nodejs.org](https://nodejs.org)
-- **MongoDB**: Use MongoDB Atlas or a local MongoDB instance. [Setup MongoDB](https://www.mongodb.com/)
-- **Cloudinary Account**: [Sign up at cloudinary.com](https://cloudinary.com)
+Create a `.env` file in the project root:
 
-### Setup Instructions
+```env
+# Base URL of the API, including /api/v1
+VITE_REACT_APP_BACKEND_BASE_URL=https://job-lane-backend.vercel.app/api/v1
+```
 
-1. **Clone the repository**:
+For local development, point it at your local API instead, for example `http://localhost:5000/api/v1`.
 
-   ```bash
-   git clone https://github.com/osamaayub/HubHive.git
-   cd HubHive
-2.  **Install Dependencies for Both Frontend and Backend:**
-3.  
-    npm install
-    <hr>
-4.  **Enviroment Configuration:**
-  **create a .env file and add the following variables:**
-     <hr>
-   ```bash
-    MongoDB_URI=""
-    JWT_SECRET=""
-   JWT_SECRET_EXPIRIES_IN=""
-    CLOUDINARY_CLOUDNAME=""
-   CLOUDINARY_API_SECRET=""
-   PORT=" "
- ```
- <hr>
-5. **Start the Development:**
-       npm run dev
-     The frontend will be accessible at http://localhost:5173.
-      The backend will be accessible at http://localhost:portNumber (or the specified PORT in .env)
-      <hr>
-   
-6. **Contributing:**
- Contributions are welcome! Feel free to submit issues, request new features, or create pull requests.
+```bash
+npm run dev       # start the dev server
+npm run build     # production build in dist/
+npm run preview   # serve the build locally
+npm run lint      # ESLint
+```
 
-1. **Fork the repository.**
-2. **Create your feature branch (git checkout -b feature/AmazingFeature)**.
-3. **Commit your changes (git commit -m 'Add some AmazingFeature')**.
-4. **Push to the branch (git push origin feature/AmazingFeature).**
-5. **Open a pull request.**
+## Routes
+
+| Path | Access |
+| --- | --- |
+| `/`, `/jobs`, `/details/:id`, `/about`, `/contact`, `/login`, `/register` | Public |
+| `/profile`, `/applied`, `/saved`, `/editProfile`, `/changePassword`, `/deleteAccount`, `/Application/:id` | Signed in |
+| `/admin/dashboard`, `/admin/postJob`, `/admin/allJobs`, `/admin/allUsers`, `/admin/allApplications` and edit pages | Admin |
+
+## Deployment
+
+The app is a static build. Any static host works. On Netlify, `public/_redirects` sends every path to `index.html` so deep links load correctly. Set `VITE_REACT_APP_BACKEND_BASE_URL` in the host's environment settings, and add the frontend's URL to the API's `FRONTEND_URL` so CORS allows it.
+
+## Known issues
+
+These are open and listed here so nobody is surprised:
+
+- **Delete account fails.** The client sends `PUT /deleteAccount`, but the API route is `DELETE /deleteAccount`.
+- **File uploads may arrive as JSON.** The shared Axios instance sets `Content-Type: application/json`, so Axios can turn `FormData` (company logo, avatar, resume) into JSON. Removing that default header lets the browser set the multipart boundary itself.
+- **Route guard does not redirect.** `ProtectedRoute` renders a lowercase `<navigate>` element, so blocked users see an empty page instead of being sent to `/unauthorized`. The server still rejects their requests.
+- The token and role are kept in `localStorage`. An httpOnly cookie would be safer against XSS.
+
+## Roadmap
+
+- Fix the issues above
+- Server-side pagination and filtering for large job lists
+- Email notifications when an application status changes
+- Component and end-to-end tests
+
+## Author
+
+**Osama Ayub**, Full-Stack Developer. [Portfolio](https://osamaayubdev.vercel.app) · [GitHub](https://github.com/osamaayub)
