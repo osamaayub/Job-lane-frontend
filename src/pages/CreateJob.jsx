@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { MetaData } from '../../components/MetaData'
-import Sidebar from '../../components/Sidebar'
+import { MetaData } from '../components/MetaData'
+import Sidebar from '../components/Sidebar'
 import {
   MdOutlineLocationOn,
   MdOutlineFeaturedPlayList,
@@ -13,7 +13,7 @@ import { BiImageAlt } from 'react-icons/bi'
 import { TbLoader2 } from 'react-icons/tb'
 import { BiBuilding } from 'react-icons/bi'
 import { useDispatch, useSelector } from 'react-redux'
-import { createJobPost } from '../../actions/JobActions'
+import { createJobPost } from '../actions/JobActions'
 import { RxCross1 } from 'react-icons/rx'
 
 
