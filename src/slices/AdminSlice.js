@@ -14,8 +14,7 @@ const AdminSlice = createSlice({
                 title: "",
                 companyName: "",
                 location: "",
-                experience: "",
-                companyName: ""
+                experience: ""
             },
             applicant: {
                 name: "",
@@ -61,7 +60,7 @@ const AdminSlice = createSlice({
         },
         getAllJobsFail: (state, action) => {
             state.loading = false
-            error = action.payload
+            state.error = action.payload
         },
 
 
@@ -74,7 +73,7 @@ const AdminSlice = createSlice({
         },
         getAllUsersFail: (state, action) => {
             state.loading = false
-            error = action.payload
+            state.error = action.payload
         },
 
 
@@ -87,7 +86,7 @@ const AdminSlice = createSlice({
         },
         getAllAppFail: (state, action) => {
             state.loading = false
-            error = action.payload
+            state.error = action.payload
         },
 
         getAppRequest: (state) => {
